@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
-import AdminHeader from "../components/AdminHeader";
-import AdminSidebar from "../components/AdminSidebar";
+import AdminHeader from "../Components/AdminHeader";
+import AdminSidebar from "../Components/AdminSidebar";
 import { getAllBooks, getAllUsers } from "../../services/AllApi";
 import Card from "react-bootstrap/Card";
 import { Await, Link } from "react-router-dom";
 
 const Adminbooks = () => {
 
-const [userData, setuserData]= useState([])
-const [searchKey, setsearchKey] = useState("")
+  const [userData, setuserData] = useState([])
+  const [searchKey, setsearchKey] = useState("")
 
 
   const [allBooks, setallBooks] = useState([]);
@@ -41,14 +41,14 @@ const [searchKey, setsearchKey] = useState("")
   const [showUsers, setshowUsers] = useState(false);
 
 
-  const getuserData= async()=>{
+  const getuserData = async () => {
     try {
       let token = localStorage.getItem('token')
-      let header ={
-        Authorization :`Bearer ${token}`
+      let header = {
+        Authorization: `Bearer ${token}`
       }
       let apiresponse = await getAllUsers(header)
-      if(apiresponse.status==200){
+      if (apiresponse.status == 200) {
         setuserData(apiresponse.data)
 
       }
@@ -88,11 +88,11 @@ const [searchKey, setsearchKey] = useState("")
           </div>
 
           {showBooks && (
-          
+
             <div className="mt-8">
               <div className="flex justify-center">
-<input onChange={(e)=>setsearchKey(e.target.value)} placeholder="Search Books" className="text-center mb-5 w-100 h-12 bg-amber-100" type="text" />
- 
+                <input onChange={(e) => setsearchKey(e.target.value)} placeholder="Search Books" className="text-center mb-5 w-100 h-12 bg-amber-100" type="text" />
+
 
               </div>
               {allBooks?.length > 0 ? (
@@ -103,7 +103,7 @@ const [searchKey, setsearchKey] = useState("")
                       className="h-100 border-0 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 rounded-xl overflow-hidden bg-white group"
                     >
                       <div className="relative overflow-hidden h-64">
-                         <Card.Img
+                        <Card.Img
                           variant="top"
                           src={book.imageUrl}
                           alt={book.title}
@@ -116,7 +116,7 @@ const [searchKey, setsearchKey] = useState("")
                           {book.title}
                         </Card.Title>
 
-                        <Card.Text className="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow">
+                        <Card.Text className="text-gray-600 text-sm mb-4 line-clamp-3 grow">
                           {book.abstract}
                         </Card.Text>
 
@@ -125,7 +125,7 @@ const [searchKey, setsearchKey] = useState("")
                             ₹{book.discountPrice}
                           </span>
                           <Link
-                            to={`/allbooks/${book._id}`} 
+                            to={`/allbooks/${book._id}`}
                             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors no-underline"
                           >
                             View Details
@@ -137,7 +137,7 @@ const [searchKey, setsearchKey] = useState("")
                 </div>
               ) : (
                 <div className="text-center py-10">
-                   <p className="text-xl text-gray-400">No books found.</p>
+                  <p className="text-xl text-gray-400">No books found.</p>
                 </div>
               )}
             </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import AdminHeader from '../components/AdminHeader'
-import AdminSidebar from '../components/AdminSidebar'
+import AdminHeader from '../Components/AdminHeader'
+import AdminSidebar from '../Components/AdminSidebar'
 import { toast } from 'react-toastify'
 import { getAllBooks, getAllJobs, getAllUsers } from '../../services/AllApi'
 
@@ -9,7 +9,7 @@ const Adminhome = () => {
   const [totalBooks, setTotalBooks] = useState(0)
   const [totalUsers, setTotalUsers] = useState(0)
   const [totalOpenings, setTotalOpenings] = useState(0)
- 
+
 
   const box = {
     height: "120px",

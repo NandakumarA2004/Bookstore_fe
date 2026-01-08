@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import AdminHeader from '../components/AdminHeader'
-import AdminSidebar from '../components/AdminSidebar'
+import AdminHeader from '../Components/AdminHeader'
+import AdminSidebar from '../Components/AdminSidebar'
 import { BaseUrl } from '../../services/BaseUrl'
 import { getJobApplications } from '../../services/AllApi'
 import { toast } from 'react-toastify'
@@ -24,7 +24,7 @@ const Adminapplocationview = () => {
                 toast.error("No token found, please login again")
                 return
             }
-            
+
             let header = {
                 Authorization: `Bearer ${token}`
             }
@@ -65,9 +65,9 @@ const Adminapplocationview = () => {
                                         <p><strong>Applied for:</strong> {item.jobRole}</p>
                                         <p><strong>Qualification:</strong> {item.qualification}</p>
                                         <div className='mt-2'>
-                                            <a 
-                                                href={`${BaseUrl}/uploads/${item.resume}`} 
-                                                target="_blank" 
+                                            <a
+                                                href={`${BaseUrl}/uploads/${item.resume}`}
+                                                target="_blank"
                                                 rel="noopener noreferrer"
                                                 className='bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 inline-block'
                                             >

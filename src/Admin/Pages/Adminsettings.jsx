@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import AdminHeader from "../components/AdminHeader";
-import AdminSidebar from "../components/AdminSidebar";
+import AdminHeader from "../Components/AdminHeader";
+import AdminSidebar from "../Components/AdminSidebar";
 import { toast } from "react-toastify";
 import { updateProfile } from "../../services/AllApi";
 
@@ -56,7 +56,7 @@ const Adminsettings = () => {
           // Only append the fields that backend expects
           reqBody.append("userName", editadminData.userName);
           reqBody.append("password", editadminData.password);
-          
+
           // Only append profilePic if it's a File object (new upload)
           if (editadminData.profilePic instanceof File) {
             reqBody.append("profilePic", editadminData.profilePic);
@@ -76,7 +76,7 @@ const Adminsettings = () => {
           console.log("Full API Response:", apiResponse);
           console.log("Response Status:", apiResponse.status);
           console.log("Response Data:", apiResponse.data);
-          
+
           // Check if it's an error response
           if (apiResponse.response) {
             // Axios error - the request was made and server responded with error status
